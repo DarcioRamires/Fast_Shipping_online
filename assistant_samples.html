@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Fast Shipping - Samples</title>
+<link rel="stylesheet" href="/css/responsive_assistant.css">
+</head>
+<body>
+<div class="container">
+  <h1>Assistant-added sample pages</h1>
+  <section>
+    <h2>Link Driver to Vehicle</h2>
+    <form id="linkDriverForm">
+      <label>Driver ID: <input name="driver_id" required></label><br>
+      <label>Vehicle ID: <input name="vehicle_id" required></label><br>
+      <button>Link</button>
+    </form>
+    <pre id="linkDriverRes"></pre>
+  </section>
+  <section>
+    <h2>Create Cargo for Client</h2>
+    <form id="createCargoForm">
+      <label>Client ID: <input name="client_id" required></label><br>
+      <label>Description: <input name="description" required></label><br>
+      <button>Create</button>
+    </form>
+    <pre id="createCargoRes"></pre>
+  </section>
+</div>
+<script>
+document.getElementById('linkDriverForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = { driver_id: e.target.driver_id.value, vehicle_id: e.target.vehicle_id.value };
+  const r = await fetch('/backend/link_driver_vehicle.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  document.getElementById('linkDriverRes').innerText = JSON.stringify(await r.json(), null, 2);
+});
+document.getElementById('createCargoForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = { client_id: e.target.client_id.value, description: e.target.description.value };
+  const r = await fetch('/backend/link_client_cargo.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  document.getElementById('createCargoRes').innerText = JSON.stringify(await r.json(), null, 2);
+});
+</script>
+</body>
+</html>
